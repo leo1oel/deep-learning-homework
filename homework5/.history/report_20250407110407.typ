@@ -1,0 +1,48 @@
+#import "template.typ": *
+// Take a look at the file `template.typ` in the file panel
+// to customize this template and discover how it works.
+#show: project.with(
+  title: "Deep Learning: Homework 5",
+  authors: (
+    (name: "Yiming Liu", phone: "2023010747"),
+  ),
+)
+= Q & A
+== Problem 2
+
+
+=== 1
+
+We need to prove:
+$
+x_t = sqrt(overline(alpha)_t)x_0 + sqrt(1-overline(alpha)_t)epsilon, "where" epsilon ~ cal(N)(0, I)
+$
+
+We know that:
+$
+  x_t &= sqrt(alpha_t)x_(t-1) + sqrt(1-alpha_t)epsilon_(t-1) \
+  &= sqrt(alpha_t)sqrt(alpha_(t-1))x_(t-2) + sqrt(alpha_t)sqrt(1-alpha_(t-1))epsilon_(t-2) + sqrt(1-alpha_t)epsilon_(t-1) \
+$
+Let $w = sqrt(alpha_t)sqrt(1-alpha_(t-1))epsilon_(t-2) + sqrt(1-alpha_t)epsilon_(t-1)$, the mean remains $0$ and the covariance matrix of $w$ is:
+$
+  E[w w^T] &= E[sqrt(alpha_t)sqrt(1-alpha_(t-1))epsilon_(t-2) epsilon_(t-2)^T sqrt(alpha_t)sqrt(1-alpha_(t-1))^T] + E[sqrt(1-alpha_t)epsilon_(t-1) epsilon_(t-1)^T sqrt(1-alpha_t)] \
+  &= alpha_t (1-alpha_(t-1))E[epsilon_(t-2) epsilon_(t-2)^T] + (1-alpha_t)E[epsilon_(t-1) epsilon_(t-1)^T] \
+  &= alpha_t (1-alpha_(t-1))I + (1-alpha_t)I \
+  &= (1 - alpha_t alpha_(t-1))I
+$
+Thus, $w$ is a Gaussian random variable with mean $0$ and covariance matrix $(1 - alpha_t alpha_(t-1))I$.
+$
+  x_t &= sqrt(alpha_t alpha_(t-1))x_(t-2) + sqrt(1-alpha_t alpha_(t-1))epsilon_(t-2)\
+  &= sqrt(alpha_t alpha_(t - 1) alpha_(t - 2))x_(t-3) + sqrt(1-alpha_t alpha_(t - 1) alpha_(t - 2))epsilon_(t-3) \
+  &= ... \
+  &= sqrt(overline(alpha)_t)x_0 + sqrt(1-overline(alpha)_t)epsilon_0
+$
+So we have proved that $x_t ~ cal(N)(sqrt(overline(alpha)_t)x_0, (1-overline(alpha)_t)I)$.
+=== 2
+$
+  q(x_(t - 1) | x_t, x_0) = (q(x_t | x_(t - 1), x_0)q(x_(t - 1) | x_0)) / q(x_t | x_0)\
+  = (cal(N)(x_t | sqrt(alpha_t)x_(t - 1), (1-alpha_t)I) cal(N)(x_(t - 1) | sqrt(overline(alpha)_(t - 1))x_0, (1-overline(alpha)_(t - 1))I)) / (cal(N)(x_t | sqrt(overline(alpha)_t)x_0, (1-overline(alpha)_t)I))
+$
+
+
+

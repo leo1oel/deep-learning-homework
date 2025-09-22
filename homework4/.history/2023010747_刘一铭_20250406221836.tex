@@ -1,0 +1,57 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{bm}
+\usepackage{graphicx}
+
+\title{Deep Learning homework 5}
+\author{2023010747 Yiming Liu}
+\date{\today}
+\begin{document}
+\maketitle
+
+\textbf{Proof.} To see how Eqn (2.8) is derived, we can re-do the recursion but this time we use
+$\sqrt{\alpha_t} \mathbf{x}_{t-1}$ and $(1 - \alpha_t)\mathbf{I}$ as the mean and covariance, respectively. This will give us
+
+\begin{align}
+\mathbf{x}_t
+&= \sqrt{\alpha_t} \mathbf{x}_{t-1} + \sqrt{1 - \alpha_t} \bm{\epsilon}_{t-1} \notag \\
+&= \sqrt{\alpha_t} \left( \sqrt{\alpha_{t-1}} \mathbf{x}_{t-2} + \sqrt{1 - \alpha_{t-1}} \bm{\epsilon}_{t-2} \right) + \sqrt{1 - \alpha_t} \bm{\epsilon}_{t-1} \notag \\
+&= \sqrt{\alpha_t \alpha_{t-1}} \mathbf{x}_{t-2} + \sqrt{\alpha_t (1 - \alpha_{t-1})} \bm{\epsilon}_{t-2} + \sqrt{1 - \alpha_t} \bm{\epsilon}_{t-1} \tag{2.9}
+\end{align}
+
+Therefore, we have a sum of two Gaussians. But since the sum of two Gaussians remains a Gaussian, we can just calculate its new covariance (because the mean remains zero). The new covariance is
+
+\begin{align*}
+\mathbb{E}[\mathbf{w}_1 \mathbf{w}_1^\top]
+&= \left[ (\sqrt{\alpha_t} \sqrt{1 - \alpha_{t-1}})^2 + (\sqrt{1 - \alpha_t})^2 \right] \mathbf{I} \\
+&= \left[ \alpha_t (1 - \alpha_{t-1}) + 1 - \alpha_t \right] \mathbf{I} \\
+&= [1 - \alpha_t \alpha_{t-1}] \mathbf{I}.
+\end{align*}
+
+Returning to Eqn (2.9), we can show that the recursion becomes a linear combination of $\mathbf{x}_{t-2}$ and a noise vector $\bm{\epsilon}_{t-2}$:
+
+\begin{align}
+\mathbf{x}_t
+&= \sqrt{\alpha_t \alpha_{t-1}} \mathbf{x}_{t-2} + \sqrt{1 - \alpha_t \alpha_{t-1}} \bm{\epsilon}_{t-2} \notag \\
+&= \sqrt{\alpha_t \alpha_{t-1} \alpha_{t-2}} \mathbf{x}_{t-3} + \sqrt{1 - \alpha_t \alpha_{t-1} \alpha_{t-2}} \bm{\epsilon}_{t-3} \notag \\
+&= \cdots \notag \\
+&= \left( \prod_{i=1}^t \sqrt{\alpha_i} \right) \mathbf{x}_0 + \left( \sqrt{1 - \prod_{i=1}^t \alpha_i} \right) \bm{\epsilon}_0 \tag{2.10}
+\end{align}
+
+So, if we define $\bar{\alpha}_t = \prod_{i=1}^t \alpha_i$, we can show that
+
+\begin{equation}
+\mathbf{x}_t = \sqrt{\bar{\alpha}_t} \mathbf{x}_0 + \sqrt{1 - \bar{\alpha}_t} \bm{\epsilon}_0. \tag{2.11}
+\end{equation}
+
+In other words, the distribution $q_\phi(\mathbf{x}_t|\mathbf{x}_0)$ is
+
+\begin{equation}
+\mathbf{x}_t \sim q_\phi(\mathbf{x}_t|\mathbf{x}_0) = \mathcal{N}(\mathbf{x}_t \mid \sqrt{\bar{\alpha}_t} \mathbf{x}_0, \, (1 - \bar{\alpha}_t) \mathbf{I}). \tag{2.12}
+\end{equation}
+
+\vspace{1cm}
+\copyright 2024 Stanley Chan. All Rights Reserved.
+
+\end{document}
